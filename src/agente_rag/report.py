@@ -75,7 +75,7 @@ def _number(value: object) -> float:
 
 
 def _fmt_pct(value: object) -> str:
-    return f"{_number(value) * 100:.1f} %"
+    return f"{_number(value) * 100:.1f} %".replace(".", ",")
 
 
 def _fmt_ms(value: object) -> str:
@@ -93,7 +93,7 @@ def _fmt_int(value: object) -> str:
 
 def _fmt_usd(value: object) -> str:
     amount = _number(value)
-    return "local" if amount == 0 else f"${amount:.4f}"
+    return "local" if amount == 0 else f"${amount:.4f}".replace(".", ",")
 
 
 def _fmt_metric(value: object, kind: str) -> str:
@@ -109,7 +109,7 @@ def _fmt_metric(value: object, kind: str) -> str:
 def _fmt_signed_pct(value: object) -> str:
     amount = _number(value) * 100
     sign = "+" if amount >= 0 else ""
-    return f"{sign}{amount:.1f} %"
+    return f"{sign}{amount:.1f} %".replace(".", ",")
 
 
 def _status(value: object) -> str:

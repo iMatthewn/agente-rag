@@ -225,11 +225,14 @@ def test_markdown_contiene_secciones(tmp_path: Path) -> None:
 
 
 def test_formato_duracion_sin_ambiguedad() -> None:
-    from agente_rag.report import _fmt_ms
+    from agente_rag.report import _fmt_ms, _fmt_pct, _fmt_signed_pct, _fmt_usd
 
     assert _fmt_ms(850) == "850 ms"
     assert _fmt_ms(7539.0) == "7,5 s"
     assert _fmt_ms(None) == "0 ms"
+    assert _fmt_pct(1.0) == "100,0 %"
+    assert _fmt_signed_pct(0.857) == "+85,7 %"
+    assert _fmt_usd(0.0375) == "$0,0375"
 
 
 def test_html_es_autocontenido(tmp_path: Path) -> None:

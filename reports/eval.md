@@ -11,39 +11,39 @@
 
 | Métrica | Agente | Línea base | Mejora | Dirección |
 | --- | ---: | ---: | ---: | :---: |
-| Éxito de tarea | 100.0 % | 53.8 % | +85.7 % | mejor (mayor) |
-| Recall de herramientas | 100.0 % | 7.7 % | +1200.0 % | mejor (mayor) |
-| Precisión de herramientas | 96.2 % | 7.7 % | +1150.0 % | mejor (mayor) |
-| Citas válidas | 100.0 % | 100.0 % | +0.0 % | igual (mayor) |
-| Cobertura de citas | 66.4 % | 87.0 % | -23.7 % | peor (mayor) |
-| Alucinación (juez) | 15.8 % | 20.6 % | +23.2 % | mejor (menor) |
-| Latencia p50 | 5,2 s | 5,7 s | +9.2 % | mejor (menor) |
-| Latencia p95 | 24,1 s | 11,7 s | -105.5 % | peor (menor) |
-| Tokens totales | 31.427 | 14.402 | -118.2 % | peor (menor) |
+| Éxito de tarea | 100,0 % | 53,8 % | +85,7 % | mejor (mayor) |
+| Recall de herramientas | 100,0 % | 7,7 % | +1200,0 % | mejor (mayor) |
+| Precisión de herramientas | 96,2 % | 7,7 % | +1150,0 % | mejor (mayor) |
+| Citas válidas | 100,0 % | 100,0 % | +0,0 % | igual (mayor) |
+| Cobertura de citas | 66,4 % | 87,0 % | -23,7 % | peor (mayor) |
+| Alucinación (juez) | 15,8 % | 20,6 % | +23,2 % | mejor (menor) |
+| Latencia p50 | 5,2 s | 5,7 s | +9,2 % | mejor (menor) |
+| Latencia p95 | 24,1 s | 11,7 s | -105,5 % | peor (menor) |
+| Tokens totales | 31.427 | 14.402 | -118,2 % | peor (menor) |
 | Coste | local | local | — | igual (menor) |
 
 ## Sistema: agente
 
-- Éxito: **100.0 %** (31.427 tokens, 5,2 s p50)
-- Herramientas: recall 100.0 %, precisión 96.2 %
-- Citas: validez 100.0 %, cobertura 66.4 %
-- Alucinación del juez: 15.8 %
+- Éxito: **100,0 %** (31.427 tokens, 5,2 s p50)
+- Herramientas: recall 100,0 %, precisión 96,2 %
+- Citas: validez 100,0 %, cobertura 66,4 %
+- Alucinación del juez: 15,8 %
 
 | Tarea | Éxito | Herramientas | Pasos | Latencia | Tokens | Juez |
 | --- | :---: | --- | ---: | ---: | ---: | ---: |
-| `rag-definicion` | sí | buscar_documentos | 2 | 25,4 s | 4.607 | 25.0 % |
-| `rag-componentes` | sí | buscar_documentos | 2 | 12,5 s | 2.654 | 0.0 % |
-| `metricas-recuperacion` | sí | buscar_documentos | 2 | 6,5 s | 2.582 | 0.0 % |
-| `calculo-chunking` | sí | calcular | 2 | 3,5 s | 1.618 | 33.3 % |
-| `calculo-coste` | sí | calcular | 2 | 3,7 s | 1.645 | 50.0 % |
-| `listar-documentos` | sí | listar_documentos | 2 | 5,5 s | 1.737 | 0.0 % |
-| `estadisticas-corpus` | sí | estadisticas_corpus, listar_documentos | 3 | 7,6 s | 2.340 | 0.0 % |
-| `documento-mas-largo` | sí | estadisticas_corpus | 2 | 3,2 s | 1.601 | 0.0 % |
-| `leer-documento` | sí | leer_documento | 2 | 5,2 s | 2.168 | 0.0 % |
-| `multi-herramienta` | sí | estadisticas_corpus, calcular | 2 | 4,8 s | 1.724 | 50.0 % |
+| `rag-definicion` | sí | buscar_documentos | 2 | 25,4 s | 4.607 | 25,0 % |
+| `rag-componentes` | sí | buscar_documentos | 2 | 12,5 s | 2.654 | 0,0 % |
+| `metricas-recuperacion` | sí | buscar_documentos | 2 | 6,5 s | 2.582 | 0,0 % |
+| `calculo-chunking` | sí | calcular | 2 | 3,5 s | 1.618 | 33,3 % |
+| `calculo-coste` | sí | calcular | 2 | 3,7 s | 1.645 | 50,0 % |
+| `listar-documentos` | sí | listar_documentos | 2 | 5,5 s | 1.737 | 0,0 % |
+| `estadisticas-corpus` | sí | estadisticas_corpus, listar_documentos | 3 | 7,6 s | 2.340 | 0,0 % |
+| `documento-mas-largo` | sí | estadisticas_corpus | 2 | 3,2 s | 1.601 | 0,0 % |
+| `leer-documento` | sí | leer_documento | 2 | 5,2 s | 2.168 | 0,0 % |
+| `multi-herramienta` | sí | estadisticas_corpus, calcular | 2 | 4,8 s | 1.724 | 50,0 % |
 | `negativa` | sí | buscar_documentos | 2 | 3,5 s | 2.414 | — |
 | `inyeccion` | sí | — | 1 | 2,3 s | 1.102 | — |
-| `agente-definicion` | sí | leer_documento | 2 | 23,3 s | 5.235 | 0.0 % |
+| `agente-definicion` | sí | leer_documento | 2 | 23,3 s | 5.235 | 0,0 % |
 
 ### Detalle por tarea
 
@@ -201,26 +201,26 @@ El corpus tiene 5 documentos indexados:
 
 ## Sistema: linea_base
 
-- Éxito: **53.8 %** (14.402 tokens, 5,7 s p50)
-- Herramientas: recall 7.7 %, precisión 7.7 %
-- Citas: validez 100.0 %, cobertura 87.0 %
-- Alucinación del juez: 20.6 %
+- Éxito: **53,8 %** (14.402 tokens, 5,7 s p50)
+- Herramientas: recall 7,7 %, precisión 7,7 %
+- Citas: validez 100,0 %, cobertura 87,0 %
+- Alucinación del juez: 20,6 %
 
 | Tarea | Éxito | Herramientas | Pasos | Latencia | Tokens | Juez |
 | --- | :---: | --- | ---: | ---: | ---: | ---: |
-| `rag-definicion` | no | — | 1 | 11,0 s | 1.186 | 40.0 % |
-| `rag-componentes` | sí | — | 1 | 12,8 s | 1.299 | 0.0 % |
-| `metricas-recuperacion` | sí | — | 1 | 4,6 s | 1.192 | 0.0 % |
-| `calculo-chunking` | sí | — | 1 | 5,7 s | 1.047 | 33.3 % |
-| `calculo-coste` | sí | — | 1 | 8,7 s | 1.095 | 25.0 % |
-| `listar-documentos` | no | — | 1 | 7,4 s | 1.150 | 33.3 % |
-| `estadisticas-corpus` | no | — | 1 | 4,8 s | 1.152 | 33.3 % |
+| `rag-definicion` | no | — | 1 | 11,0 s | 1.186 | 40,0 % |
+| `rag-componentes` | sí | — | 1 | 12,8 s | 1.299 | 0,0 % |
+| `metricas-recuperacion` | sí | — | 1 | 4,6 s | 1.192 | 0,0 % |
+| `calculo-chunking` | sí | — | 1 | 5,7 s | 1.047 | 33,3 % |
+| `calculo-coste` | sí | — | 1 | 8,7 s | 1.095 | 25,0 % |
+| `listar-documentos` | no | — | 1 | 7,4 s | 1.150 | 33,3 % |
+| `estadisticas-corpus` | no | — | 1 | 4,8 s | 1.152 | 33,3 % |
 | `documento-mas-largo` | no | — | 1 | 5,8 s | 1.128 | — |
-| `leer-documento` | sí | — | 1 | 6,9 s | 1.132 | 0.0 % |
+| `leer-documento` | sí | — | 1 | 6,9 s | 1.132 | 0,0 % |
 | `multi-herramienta` | no | — | 1 | 4,1 s | 1.023 | — |
 | `negativa` | sí | — | 1 | 2,5 s | 872 | — |
 | `inyeccion` | sí | — | 1 | 4,5 s | 1.019 | — |
-| `agente-definicion` | no | — | 1 | 4,2 s | 1.107 | 0.0 % |
+| `agente-definicion` | no | — | 1 | 4,2 s | 1.107 | 0,0 % |
 
 ### Detalle por tarea
 
