@@ -1,4 +1,4 @@
-.PHONY: instalar lint tipos test cobertura seco ingerir evaluar demo gif api docker
+.PHONY: instalar lint tipos test cobertura seco ingerir evaluar demo demo-grabada gif api docker
 
 instalar:
 	uv sync
@@ -27,6 +27,9 @@ evaluar:
 
 demo:
 	uv run streamlit run app_streamlit.py
+
+demo-grabada:
+	uv run streamlit run demo/app.py
 
 gif:
 	uv run python scripts/demo_gif.py --traza docs/traza-demo.json --salida docs/demo.gif

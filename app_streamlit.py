@@ -120,7 +120,7 @@ if st.button("Ejecutar agente", type="primary", disabled=not question.strip()):
                 }
                 for execution in result.tool_executions
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

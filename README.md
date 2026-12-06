@@ -145,14 +145,24 @@ El GIF se genera desde una traza real (`docs/traza-demo.json`) con `make gif`; n
 reconstrucción ni un mockup.
 
 - **Informe estático:** <https://imatthewn.github.io/agente-rag/>
-- **Demo interactiva local:**
+
+### Demo con trazas grabadas (sin Ollama)
+
+```bash
+uv run streamlit run demo/app.py
+```
+
+Reproduce las 13 ejecuciones reales del informe y se puede publicar en Streamlit Community
+Cloud sin claves ni backend. Instrucciones en [demo/README.md](demo/README.md). No finge
+tener un modelo detrás: enseña respuestas, herramientas, citas y latencia reales.
+
+### Demo en vivo (Ollama local)
 
 ```bash
 uv run streamlit run app_streamlit.py
 ```
 
-La demo muestra la respuesta, las fuentes, las herramientas ejecutadas y la traza evento a
-evento. Es local porque usa tu propio Ollama.
+Permite preguntas nuevas, pero necesita tu propio Ollama.
 
 ## Cómo ejecutar
 
@@ -231,6 +241,7 @@ agente-rag/
 ├── configs/tareas.yaml   # golden set de 13 tareas
 ├── data/raw/             # corpus del proyecto 1 + documento de agentes
 ├── docs/                 # arquitectura, ADRs y traza de la demo
+├── demo/app.py           # demo pública con trazas grabadas, sin Ollama
 ├── reports/              # informe generado y página de Pages
 ├── scripts/demo_gif.py   # GIF de la demo a partir de una traza real
 ├── tests/                # 170+ tests offline
@@ -272,6 +283,8 @@ proveedor, del juez y del índice, así que no necesitan Ollama ni red.
 - El juez es un modelo local de la misma familia que el agente; puede tener sesgo. Sus
   errores se registran y no tumban la evaluación.
 - No hay streaming en la API. La traza se devuelve al final.
+- La demo en vivo necesita Ollama. La demo con trazas grabadas no necesita nada, pero no
+  responde preguntas nuevas.
 - El GIF de la demo dura ~45 s y sale de una traza real; el vídeo narrado de dos minutos
   queda pendiente.
 
@@ -280,7 +293,7 @@ proveedor, del juez y del índice, así que no necesitan Ollama ni red.
 - Streaming de la respuesta y de la traza por SSE.
 - Herramienta de comparación entre documentos.
 - Evaluación con un segundo modelo y con un proveedor de pago.
-- Demo pública con un backend de solo lectura y cuota.
+- Backend público de solo lectura con cuota para preguntas nuevas en vivo.
 
 ## Licencia
 
