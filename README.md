@@ -148,6 +148,8 @@ reconstrucción ni un mockup.
 
 ### Demo con trazas grabadas (sin Ollama)
 
+[![Desplegar en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=https://github.com/iMatthewn/agente-rag&branch=main&mainModule=demo/app.py)
+
 ```bash
 uv run streamlit run demo/app.py
 ```

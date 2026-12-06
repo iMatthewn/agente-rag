@@ -13,10 +13,14 @@ No hace falta tener Ollama ni el índice vectorial.
 
 ## Publicar en Streamlit Community Cloud
 
+Atajo: [Desplegar en Streamlit](https://share.streamlit.io/deploy?repository=https://github.com/iMatthewn/agente-rag&branch=main&mainModule=demo/app.py).
+
 1. Entra en <https://share.streamlit.io> con la cuenta de GitHub.
 2. **New app** → repositorio `iMatthewn/agente-rag` → rama `main`.
 3. Main file path: `demo/app.py`.
-4. **Deploy**. No hay que configurar secretos.
+4. En **Advanced settings**, selecciona Python 3.12 y, si aparece el campo de dependencias,
+   indica `demo/requirements.txt`.
+5. **Deploy**. No hay que configurar secretos.
 
 Streamlit instala `demo/requirements.txt` (solo `streamlit`). Si la plataforma ignorara ese
 archivo, copia su contenido a un `requirements.txt` en la raíz del repositorio.
