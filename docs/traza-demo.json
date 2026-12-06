@@ -1,0 +1,172 @@
+{
+    "pregunta":  "¿Cuántos documentos hay en el corpus y cuánto cuestan 500.000 tokens a 0,15 USD por millón?",
+    "respuesta":  "Hay 5 documentos en el corpus y 500.000 tokens cuestan 0,075 USD.",
+    "fuentes":  [
+
+                ],
+    "fuentes_disponibles":  [
+
+                            ],
+    "traza":  [
+                  {
+                      "secuencia":  1,
+                      "estado":  "inicio",
+                      "tipo":  "inicio",
+                      "paso":  0,
+                      "detalle":  "petición recibida",
+                      "datos":  {
+                                    "caracteres":  91
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:11.850971+00:00"
+                  },
+                  {
+                      "secuencia":  2,
+                      "estado":  "pensando",
+                      "tipo":  "llm",
+                      "paso":  1,
+                      "detalle":  "consulta al modelo",
+                      "datos":  {
+                                    "mensajes":  2
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:11.850971+00:00"
+                  },
+                  {
+                      "secuencia":  3,
+                      "estado":  "pensando",
+                      "tipo":  "llm",
+                      "paso":  1,
+                      "detalle":  "respuesta del modelo",
+                      "datos":  {
+                                    "herramientas":  [
+                                                         "estadisticas_corpus",
+                                                         "calcular"
+                                                     ],
+                                    "texto":  ""
+                                },
+                      "latencia_ms":  2727.5,
+                      "timestamp":  "2026-12-05T18:19:14.578706+00:00"
+                  },
+                  {
+                      "secuencia":  4,
+                      "estado":  "ejecutando",
+                      "tipo":  "herramienta",
+                      "paso":  1,
+                      "detalle":  "estadisticas_corpus",
+                      "datos":  {
+                                    "argumentos":  {
+
+                                                   }
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:14.578706+00:00"
+                  },
+                  {
+                      "secuencia":  5,
+                      "estado":  "observando",
+                      "tipo":  "observacion",
+                      "paso":  1,
+                      "detalle":  "estadisticas_corpus completada",
+                      "datos":  {
+                                    "vista":  "El corpus tiene 5 documentos y 19 fragmentos indexados. El documento más largo es 05-agentes-y-herramientas.md (5111 caracteres). Caracteres totales: 13081.",
+                                    "citas":  [
+
+                                              ]
+                                },
+                      "latencia_ms":  3.3,
+                      "timestamp":  "2026-12-05T18:19:14.581809+00:00"
+                  },
+                  {
+                      "secuencia":  6,
+                      "estado":  "ejecutando",
+                      "tipo":  "herramienta",
+                      "paso":  1,
+                      "detalle":  "calcular",
+                      "datos":  {
+                                    "argumentos":  {
+                                                       "expresion":  "500000 / 1000000 * 0.15"
+                                                   }
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:14.581809+00:00"
+                  },
+                  {
+                      "secuencia":  7,
+                      "estado":  "observando",
+                      "tipo":  "observacion",
+                      "paso":  1,
+                      "detalle":  "calcular completada",
+                      "datos":  {
+                                    "vista":  "500000 / 1000000 * 0.15 = 0.075",
+                                    "citas":  [
+
+                                              ]
+                                },
+                      "latencia_ms":  0.1,
+                      "timestamp":  "2026-12-05T18:19:14.582335+00:00"
+                  },
+                  {
+                      "secuencia":  8,
+                      "estado":  "pensando",
+                      "tipo":  "llm",
+                      "paso":  2,
+                      "detalle":  "consulta al modelo",
+                      "datos":  {
+                                    "mensajes":  5
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:14.582335+00:00"
+                  },
+                  {
+                      "secuencia":  9,
+                      "estado":  "pensando",
+                      "tipo":  "llm",
+                      "paso":  2,
+                      "detalle":  "respuesta del modelo",
+                      "datos":  {
+                                    "herramientas":  [
+
+                                                     ],
+                                    "texto":  "Hay 5 documentos en el corpus y 500.000 tokens cuestan 0,075 USD."
+                                },
+                      "latencia_ms":  2019.0,
+                      "timestamp":  "2026-12-05T18:19:16.601048+00:00"
+                  },
+                  {
+                      "secuencia":  10,
+                      "estado":  "respondiendo",
+                      "tipo":  "respuesta",
+                      "paso":  2,
+                      "detalle":  "respuesta final",
+                      "datos":  {
+                                    "caracteres":  65
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:16.601048+00:00"
+                  },
+                  {
+                      "secuencia":  11,
+                      "estado":  "terminado",
+                      "tipo":  "respuesta",
+                      "paso":  2,
+                      "detalle":  "ejecución terminada",
+                      "datos":  {
+                                    "pasos":  2,
+                                    "herramientas":  2,
+                                    "motivo":  "respuesta"
+                                },
+                      "latencia_ms":  null,
+                      "timestamp":  "2026-12-05T18:19:16.601048+00:00"
+                  }
+              ],
+    "pasos":  2,
+    "llamadas_herramientas":  2,
+    "tokens_prompt":  1655,
+    "tokens_completion":  69,
+    "tokens_totales":  1724,
+    "latencia_ms":  4750.1,
+    "motivo_fin":  "respuesta",
+    "error":  null,
+    "modelo":  "llama3.1:8b"
+}

@@ -1,0 +1,58 @@
+services:
+  modelos:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      - ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull nomic-embed-text
+        ollama pull llama3.1:8b
+    restart: "no"
+
+  ingesta:
+    build: .
+    env_file:
+      - .env
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+      CHROMA_DIR: /app/data/chroma
+    volumes:
+      - chroma:/app/data/chroma
+      - ./data/raw:/app/data/raw:ro
+    depends_on:
+      modelos:
+        condition: service_completed_successfully
+    command: ["ingerir"]
+    restart: "no"
+
+  api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+      CHROMA_DIR: /app/data/chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma:/app/data/chroma
+      - ./data/raw:/app/data/raw:ro
+    depends_on:
+      ingesta:
+        condition: service_completed_successfully
+    command: ["servir", "--host", "0.0.0.0", "--puerto", "8000"]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  chroma:
+  ollama:

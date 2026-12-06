@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias
+        run: uv sync --frozen
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Comprobar formato
+        run: uv run ruff format --check .
+
+      - name: Comprobar tipos
+        run: uv run mypy
+
+      - name: Tests
+        run: uv run pytest --cov=agente_rag --cov-report=term-missing --cov-fail-under=85
+
+      - name: Barrido en seco del golden set
+        run: uv run agente-rag evaluar --seco
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen
+        run: docker build -t agente-rag:ci .
+
+      - name: Smoke test de la imagen
+        run: docker run --rm agente-rag:ci herramientas

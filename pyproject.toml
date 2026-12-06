@@ -1,0 +1,80 @@
+[project]
+name = "agente-rag"
+version = "0.1.0"
+description = "Agente documental con herramientas, estado explícito, trazas y guardrails sobre el corpus del RAG."
+readme = "README.md"
+authors = [
+    { name = "Matias Caceres" }
+]
+requires-python = ">=3.12,<3.14"
+license = { text = "MIT" }
+keywords = ["ia", "agentes", "rag", "tool-calling", "llm", "guardrails", "trazabilidad"]
+dependencies = [
+    "asistente-rag",
+    "evaluacion-rag",
+    "fastapi>=0.165.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.4",
+    "rich>=15.0.0",
+    "streamlit>=1.68.0",
+    "typer>=0.29.3",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+agente-rag = "agente_rag.cli:app"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+asistente-rag = { git = "https://github.com/iMatthewn/asistente-rag.git", rev = "272f31cdf85d13e601b3fb24f484e7a9ad23d083" }
+evaluacion-rag = { git = "https://github.com/iMatthewn/evaluacion-rag.git", rev = "34d9c8fb2b1c019472cfb9934f9c1bf282bda4be" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ASYNC", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["agente_rag"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
