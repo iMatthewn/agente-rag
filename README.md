@@ -148,15 +148,15 @@ reconstrucción ni un mockup.
 
 ### Demo con trazas grabadas (sin Ollama)
 
-[![Desplegar en Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=https://github.com/iMatthewn/agente-rag&branch=main&mainModule=demo/app.py)
+**Demo pública:** <https://agente-rag-nenpormcuhx7x7qzobvfca.streamlit.app/>
 
 ```bash
 uv run streamlit run demo/app.py
 ```
 
-Reproduce las 13 ejecuciones reales del informe y se puede publicar en Streamlit Community
-Cloud sin claves ni backend. Instrucciones en [demo/README.md](demo/README.md). No finge
-tener un modelo detrás: enseña respuestas, herramientas, citas y latencia reales.
+Reproduce las 13 ejecuciones reales del informe. La demo pública no usa modelo, claves ni
+backend: enseña respuestas, herramientas, citas y latencia reales. Instrucciones y botón de
+despliegue en [demo/README.md](demo/README.md).
 
 ### Demo en vivo (Ollama local)
 

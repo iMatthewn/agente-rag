@@ -1,7 +1,9 @@
 # Demo pública sin Ollama
 
+**Demo publicada:** <https://agente-rag-nenpormcuhx7x7qzobvfca.streamlit.app/>
+
 `demo/app.py` reproduce las ejecuciones reales guardadas en `reports/eval.json`. No llama a
-ningún modelo, no usa claves y no cuesta nada. Es la demo que se puede publicar.
+ningún modelo, no usa claves y no cuesta nada.
 
 ## Ejecutar en local
 
@@ -12,6 +14,10 @@ uv run streamlit run demo/app.py
 No hace falta tener Ollama ni el índice vectorial.
 
 ## Publicar en Streamlit Community Cloud
+
+La app ya está publicada. Streamlit la redespliega al hacer push a `main`.
+
+Para desplegar una copia propia:
 
 Atajo: [Desplegar en Streamlit](https://share.streamlit.io/deploy?repository=https://github.com/iMatthewn/agente-rag&branch=main&mainModule=demo/app.py).
 
@@ -24,8 +30,6 @@ Atajo: [Desplegar en Streamlit](https://share.streamlit.io/deploy?repository=htt
 
 Streamlit instala `demo/requirements.txt` (solo `streamlit`). Si la plataforma ignorara ese
 archivo, copia su contenido a un `requirements.txt` en la raíz del repositorio.
-
-Cuando la app esté publicada, añade la URL al README principal y a este documento.
 
 ## Por qué no hay preguntas nuevas
 
